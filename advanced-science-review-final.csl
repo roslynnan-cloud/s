@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
+  <info>
+    <title>Advanced Science (Review - Inline Brackets, Full Titles)</title>
+    <id>http://www.zotero.org/styles/advanced-science-review-inline-brackets-full-titles</id>
+    <link href="http://www.zotero.org/styles/advanced-science-review-inline-brackets-full-titles" rel="self"/>
+    <link href="http://www.zotero.org/styles/advanced-science" rel="template"/>
+    <link href="https://advanced.onlinelibrary.wiley.com/hub/journal/21983844/author-guidelines" rel="documentation"/>
+    <author>
+      <name>Custom style based on Advanced Science reference guidance</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="chemistry"/>
+    <eissn>2198-3844</eissn>
+    <updated>2026-11-28T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <locale xml:lang="en-US">
+    <terms>
+      <term name="et-al">et al.</term>
+      <term name="editor" form="short">ed.</term>
+      <term name="editors" form="short">eds.</term>
+    </terms>
+  </locale>
+
+  <macro name="author">
+    <names variable="author" et-al-min="7" et-al-use-first="3">
+      <name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/>
+      <et-al font-style="normal"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="editor">
+    <names variable="editor">
+      <name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/>
+      <label form="short" prefix=", "/>
+    </names>
+  </macro>
+
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="doi">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix=". https://doi.org/"/>
+      </if>
+    </choose>
+  </macro>
+
+  <citation>
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <!-- NBSP before [ ensures a visible space before the citation; no space is added after ]. -->
+    <layout prefix="&#160;[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography second-field-align="flush" et-al-min="7" et-al-use-first="3">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+      <choose>
+        <if type="article-journal article-magazine article-newspaper" match="any">
+          <text macro="author" suffix=", "/>
+          <text variable="title" quotes="true" suffix=", "/>
+          <text variable="container-title" font-style="italic"/>
+          <choose>
+            <if variable="volume issue" match="all">
+              <text variable="volume" prefix=" " suffix=", "/>
+              <text value="no." suffix=" "/>
+              <text variable="issue"/>
+            </if>
+            <else-if variable="volume">
+              <text variable="volume" prefix=" "/>
+            </else-if>
+            <else-if variable="issue">
+              <text value="no." prefix=" " suffix=" "/>
+              <text variable="issue"/>
+            </else-if>
+          </choose>
+          <date variable="issued" prefix=" (" suffix=")">
+            <date-part name="year"/>
+          </date>
+          <choose>
+            <if variable="page">
+              <text variable="page" prefix=": "/>
+            </if>
+            <else-if variable="number">
+              <text variable="number" prefix=": "/>
+            </else-if>
+          </choose>
+          <choose>
+            <if variable="DOI">
+              <text macro="doi"/>
+            </if>
+            <else>
+              <text value="."/>
+            </else>
+          </choose>
+        </if>
+
+        <else-if type="chapter paper-conference" match="any">
+          <text macro="author" suffix=", "/>
+          <text variable="title" quotes="true" suffix=", "/>
+          <text value="in "/>
+          <text variable="container-title" font-style="italic"/>
+          <choose>
+            <if variable="editor">
+              <text macro="editor" prefix=", "/>
+            </if>
+          </choose>
+          <choose>
+            <if variable="volume">
+              <text variable="volume" prefix=", vol. "/>
+            </if>
+          </choose>
+          <date variable="issued" prefix=" (" suffix=")">
+            <date-part name="year"/>
+          </date>
+          <choose>
+            <if variable="page">
+              <text variable="page" prefix=": "/>
+            </if>
+          </choose>
+          <choose>
+            <if variable="DOI">
+              <text macro="doi"/>
+            </if>
+            <else>
+              <text value="."/>
+            </else>
+          </choose>
+        </else-if>
+
+        <else-if type="book">
+          <text macro="author" suffix=", "/>
+          <text variable="title" font-style="italic"/>
+          <choose>
+            <if variable="edition">
+              <text variable="edition" prefix=", "/>
+              <text value=" ed."/>
+            </if>
+          </choose>
+          <choose>
+            <if variable="editor">
+              <text macro="editor" prefix=", "/>
+            </if>
+          </choose>
+          <choose>
+            <if variable="publisher publisher-place" match="all">
+              <text variable="publisher-place" prefix=" ("/>
+              <text variable="publisher" prefix=": " suffix=")"/>
+            </if>
+            <else-if variable="publisher">
+              <text variable="publisher" prefix=" (" suffix=")"/>
+            </else-if>
+          </choose>
+          <date variable="issued" prefix=" (" suffix=")">
+            <date-part name="year"/>
+          </date>
+          <choose>
+            <if variable="DOI">
+              <text macro="doi"/>
+            </if>
+            <else>
+              <text value="."/>
+            </else>
+          </choose>
+        </else-if>
+
+        <else>
+          <text macro="author" suffix=", "/>
+          <text variable="title" quotes="true"/>
+          <choose>
+            <if variable="publisher">
+              <text variable="publisher" prefix=", "/>
+            </if>
+          </choose>
+          <choose>
+            <if variable="issued">
+              <date variable="issued" prefix=" (" suffix=")">
+                <date-part name="year"/>
+              </date>
+            </if>
+          </choose>
+          <choose>
+            <if variable="URL">
+              <text variable="URL" prefix=". "/>
+            </if>
+          </choose>
+          <choose>
+            <if variable="DOI">
+              <text macro="doi"/>
+            </if>
+            <else>
+              <text value="."/>
+            </else>
+          </choose>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
